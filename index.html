@@ -1,201 +1,934 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Burak Dinleyici | Cyber Security Enthusiast</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPSS 2026 Önlisans · Sınav Takip Formu</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KPSS Takip">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --paper-deep:#EAE4D4;
+    --card:#FFFDF7;
+    --ink:#1E1C18;
+    --graphite:#39352F;
+    --graphite-soft:#6B655A;
+    --navy:#1E3A5F;
+    --red:#A63D40;
+    --gold:#B98A1F;
+    --green:#3E6B4F;
+    --line:#D8D0BC;
+    --line-soft:#E4DECB;
+    --shadow: 0 1px 0 rgba(30,28,24,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(180deg, transparent, transparent 34px, rgba(30,28,24,0.028) 35px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--navy);}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 80px;}
 
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Poppins:300,400,500,600,700" rel="stylesheet">
+  /* ===== Top bar ===== */
+  .topbar{
+    border-bottom:3px double var(--graphite);
+    background:var(--paper-deep);
+  }
+  .topbar-inner{
+    max-width:920px;margin:0 auto;padding:14px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .seal{
+    display:flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--graphite-soft);
+  }
+  .seal-badge{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:12px;color:var(--navy);
+    flex-shrink:0;
+  }
+  .form-code{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--graphite-soft);letter-spacing:.06em;}
 
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  /* ===== Hero ===== */
+  .hero{padding:52px 0 30px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--red);font-weight:600;margin:0 0 12px;
+  }
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:900;
+    font-size:clamp(34px,6vw,58px);
+    line-height:1.02;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h1 span{color:var(--navy);}
+  .hero-sub{
+    font-size:17px;color:var(--graphite-soft);max-width:520px;margin:0 0 34px;
+  }
 
-  <style>
-    /* CSS TEMELLERİ */
-    :root { --main-blue: #0563bb; --sidebar-bg: #040b14; }
-    body { font-family: "Open Sans", sans-serif; color: #272829; background-color: #f5f8fd; overflow-x: hidden; }
-    a { color: var(--main-blue); text-decoration: none; }
+  /* Countdown - digit boxes styled after optical form ID cells */
+  .countdown{
+    display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;
+  }
+  .count-group{display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+  .count-boxes{display:flex;gap:4px;}
+  .digit-box{
+    width:44px;height:56px;
+    background:var(--card);
+    border:1.5px solid var(--graphite);
+    border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;font-size:26px;color:var(--ink);
+    box-shadow: inset 0 0 0 3px var(--paper);
+  }
+  .count-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite-soft);
+  }
+  .countdown-note{
+    font-size:13px;color:var(--graphite-soft);margin-top:18px;
+  }
+  .countdown-note b{color:var(--ink);}
 
-    /* Sidebar (Yan Menü) */
-    #header {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 300px;
-      transition: all 0.5s; z-index: 9997; padding: 0 15px;
-      background: var(--sidebar-bg); overflow-y: auto;
-    }
-    #header .profile h1 { font-size: 24px; text-align: center; color: #fff; font-weight: 600; margin: 30px 0 10px 0; }
-    
-    .social-links a {
-      font-size: 18px; display: inline-block; background: #212431; color: #fff;
-      line-height: 1; padding: 8px 0; margin-right: 4px; border-radius: 50%;
-      text-align: center; width: 36px; height: 36px; transition: 0.3s;
-    }
-    .social-links a:hover { background: var(--main-blue); }
+  /* ===== Info stamp row ===== */
+  .info-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1px;background:var(--line);
+    border:1px solid var(--line);
+    margin:40px 0 54px;
+    border-radius:6px;overflow:hidden;
+  }
+  .info-cell{
+    background:var(--card);padding:18px 20px;position:relative;
+  }
+  .info-cell .k{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--graphite-soft);margin-bottom:6px;
+  }
+  .info-cell .v{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;}
+  .stamp{
+    position:absolute;top:12px;right:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;
+    color:var(--red);border:1.5px solid var(--red);
+    padding:2px 6px;border-radius:3px;transform:rotate(-6deg);
+    letter-spacing:.08em;
+  }
 
-    /* Navigasyon */
-    .nav-menu { padding: 30px 0 0 0; }
-    .nav-menu a { display: flex; align-items: center; color: #a8a9b4; padding: 12px 15px; font-size: 15px; transition: 0.3s; }
-    .nav-menu a i { font-size: 24px; padding-right: 8px; color: #6f7180; }
-    .nav-menu a:hover, .nav-menu .active { color: #fff; }
-    .nav-menu a:hover i, .nav-menu .active i { color: var(--main-blue); }
+  /* ===== Section headers ===== */
+  section{margin-bottom:56px;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;margin-bottom:22px;
+    border-bottom:2px solid var(--graphite);padding-bottom:10px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;
+    color:var(--navy);
+  }
+  .sec-head h2{
+    font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;margin:0;
+  }
+  .sec-desc{color:var(--graphite-soft);font-size:14px;margin:-14px 0 22px;}
 
-    /* Hero Bölümü */
-    #hero {
-      width: 100%; height: 100vh;
-      background: linear-gradient(rgba(4, 11, 20, 0.7), rgba(4, 11, 20, 0.7)), 
-                  url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070');
-      background-size: cover; background-position: center; padding-left: 300px;
-    }
-    #hero h1 { font-size: 64px; font-weight: 700; color: #fff; margin: 0; }
-    #hero p { color: #fff; font-size: 26px; font-family: "Poppins", sans-serif; }
-    #hero p span { border-bottom: 3px solid var(--main-blue); }
+  /* ===== Daily plan ===== */
+  .today-card{
+    background:var(--navy);color:var(--paper);border-radius:8px;
+    padding:22px 24px;margin-bottom:22px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    position:relative;overflow:hidden;
+  }
+  .today-card::before{
+    content:'';position:absolute;top:0;right:0;bottom:0;width:8px;background:var(--red);
+  }
+  .today-card .k{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:#C9D6E4;margin-bottom:6px;
+  }
+  .today-card .task{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;max-width:560px;}
+  .today-card .date{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#C9D6E4;margin-top:8px;}
+  .today-card .bubble{border-color:var(--paper);}
+  .today-card .bubble svg ellipse{fill:var(--paper);}
+  .today-empty{font-size:13.5px;color:#C9D6E4;}
 
-    /* İçerik Alanı */
-    #main { margin-left: 300px; }
-    section { padding: 60px 0; }
-    .section-title h2 { font-size: 32px; font-weight: bold; color: #173b6c; position: relative; padding-bottom: 20px; }
-    .section-title h2::after { content: ""; position: absolute; width: 50px; height: 3px; background: var(--main-blue); bottom: 0; left: 0; }
+  .schedule-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    max-height:480px;overflow-y:auto;
+  }
+  .week-block{border-bottom:1px solid var(--line-soft);}
+  .week-block:last-child{border-bottom:none;}
+  .week-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:11px 18px;cursor:pointer;background:var(--paper-deep);
+    position:sticky;top:0;z-index:1;
+  }
+  .week-head span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--graphite-soft);}
+  .week-head .chev{transition:transform .18s;color:var(--graphite-soft);}
+  .week-block.collapsed .chev{transform:rotate(-90deg);}
+  .week-body{}
+  .week-block.collapsed .week-body{display:none;}
+  .day-row{
+    display:flex;align-items:flex-start;gap:12px;padding:11px 18px;
+    border-top:1px solid var(--line-soft);cursor:pointer;
+  }
+  .day-row:first-child{border-top:none;}
+  .day-row.today{background:#F1EEE0;}
+  .day-row .bubble{margin-top:2px;}
+  .day-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--graphite-soft);
+    width:108px;flex-shrink:0;line-height:1.35;
+  }
+  .day-meta b{display:block;color:var(--ink);font-size:12.5px;}
+  .day-task{font-size:13.6px;color:var(--ink);flex:1;}
+  .day-row.done .day-task{color:var(--graphite-soft);text-decoration:line-through;text-decoration-color:var(--line);}
 
-    /* Liste Tasarımı */
-    .about .content ul { list-style: none; padding: 0; }
-    .about .content ul li { margin-bottom: 20px; display: flex; align-items: center; }
-    .about .content ul strong { margin-right: 10px; }
+  /* ===== Progress ring overall ===== */
+  .progress-overview{
+    display:flex;align-items:center;gap:22px;margin-bottom:28px;
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px;
+  }
+  .ring{width:64px;height:64px;flex-shrink:0;}
+  .progress-overview .txt{font-size:14px;color:var(--graphite-soft);}
+  .progress-overview .txt b{font-family:'Archivo',sans-serif;font-size:19px;color:var(--ink);display:block;}
 
-    /* Yetenek Rozetleri */
-    .skill-badge {
-      display: inline-block; background: #e1efff; color: var(--main-blue);
-      padding: 6px 15px; border-radius: 50px; margin: 4px; font-weight: 600; font-size: 13px;
-    }
+  /* ===== Topic columns (optical bubble sheet) ===== */
+  .subjects{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  @media(max-width:680px){.subjects{grid-template-columns:1fr;}}
+  .subject-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:20px 22px 24px;
+  }
+  .subject-card h3{
+    font-family:'Archivo',sans-serif;font-size:16px;margin:0 0 4px;
+  }
+  .subj-bar-track{
+    height:6px;background:var(--line-soft);border-radius:4px;overflow:hidden;margin:10px 0 16px;
+  }
+  .subj-bar-fill{
+    height:100%;background:var(--graphite);border-radius:4px;
+    transition:width .4s ease;
+  }
+  .topic-group{margin-bottom:14px;}
+  .topic-group-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--graphite-soft);margin:0 0 8px;
+  }
+  .topic-row{
+    display:flex;align-items:center;gap:11px;padding:6px 0;cursor:pointer;
+    user-select:none;
+  }
+  .bubble{
+    width:20px;height:14px;border-radius:50%;
+    border:1.6px solid var(--graphite);
+    flex-shrink:0;position:relative;
+  }
+  .bubble svg{position:absolute;inset:-2px;width:24px;height:18px;opacity:0;transition:opacity .15s;}
+  .topic-row.done .bubble svg{opacity:1;}
+  .topic-row.done .bubble{border-color:var(--graphite);}
+  .topic-text{font-size:14.5px;color:var(--ink);transition:color .15s;}
+  .topic-row.done .topic-text{color:var(--graphite-soft);text-decoration:line-through;text-decoration-color:var(--line);}
 
-    /* Mobil Görünüm */
-    @media (max-width: 992px) {
-      #header { left: -300px; }
-      #main, #hero { margin-left: 0; padding-left: 0; }
-      #hero h1 { font-size: 32px; }
-      #hero p { font-size: 18px; }
-    }
-  </style>
+  /* ===== Timer ===== */
+  .timer-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:26px 26px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:26px;justify-content:space-between;
+  }
+  .timer-display{display:flex;gap:6px;}
+  .timer-display .digit-box{width:52px;height:64px;font-size:30px;}
+  .timer-adjust{display:flex;align-items:center;gap:14px;}
+  .adjust-btn{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    border:1.5px solid var(--graphite);background:var(--card);
+    font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:18px;
+    color:var(--graphite);cursor:pointer;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s, color .15s, opacity .15s;
+  }
+  .adjust-btn:hover:not(:disabled){background:var(--graphite);color:var(--paper);}
+  .adjust-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .timer-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .timer-mode-toggle{display:flex;border:1.5px solid var(--graphite);border-radius:6px;overflow:hidden;}
+  .timer-mode-toggle button{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+    background:var(--card);border:none;padding:8px 12px;cursor:pointer;color:var(--graphite-soft);
+  }
+  .timer-mode-toggle button.active{background:var(--graphite);color:var(--paper);}
+  .btn{
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:13.5px;
+    padding:10px 18px;border-radius:6px;border:1.5px solid var(--graphite);
+    background:var(--graphite);color:var(--paper);cursor:pointer;
+    transition:transform .08s ease, background .15s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn.secondary{background:var(--card);color:var(--ink);}
+  .btn.red{border-color:var(--red);color:var(--red);background:var(--card);}
+
+  /* ===== Tips ===== */
+  .tips{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  @media(max-width:680px){.tips{grid-template-columns:1fr;}}
+  .tip{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 18px 20px;
+  }
+  .tip .tip-mark{
+    font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:11px;font-weight:700;
+    letter-spacing:.1em;margin-bottom:8px;display:block;
+  }
+  .tip p{margin:0;font-size:13.8px;color:var(--graphite-soft);}
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:2px solid var(--graphite);padding-top:22px;
+    font-size:12.5px;color:var(--graphite-soft);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  footer a{color:var(--navy);text-decoration:none;font-weight:600;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  /* ===== Mobile ===== */
+  @media(max-width:600px){
+    .wrap{padding:0 16px 56px;}
+    .topbar-inner{padding:12px 16px;}
+    .seal{font-size:9.5px;gap:7px;}
+    .seal-badge{width:28px;height:28px;font-size:10px;}
+    .form-code{font-size:9.5px;}
+
+    .hero{padding:34px 0 22px;}
+    h1{font-size:clamp(28px,9vw,40px);}
+    .hero-sub{font-size:15px;margin-bottom:26px;}
+
+    .countdown{gap:10px;}
+    .digit-box{width:31px;height:42px;font-size:18px;border-radius:2px;}
+    .count-boxes{gap:3px;}
+    .count-label{font-size:9.5px;}
+    .countdown-note{font-size:12px;}
+
+    section{margin-bottom:40px;}
+    .sec-head h2{font-size:18px;}
+    .sec-desc{font-size:13px;}
+
+    .today-card{padding:16px 18px;gap:12px;}
+    .today-card .task{font-size:15.5px;max-width:100%;}
+
+    .schedule-wrap{max-height:420px;}
+    .week-head{padding:10px 14px;}
+    .day-row{flex-direction:column;gap:6px;padding:12px 14px;}
+    .day-row .bubble{position:absolute;right:14px;top:12px;margin-top:0;}
+    .day-row{position:relative;padding-right:44px;}
+    .day-meta{width:auto;display:flex;gap:6px;align-items:baseline;}
+    .day-meta b{display:inline;}
+    .day-meta::after{content:'·';color:var(--line);}
+
+    .progress-overview{padding:14px 16px;gap:16px;}
+    .ring{width:52px;height:52px;}
+
+    .subject-card{padding:16px 16px 18px;}
+
+    .timer-card{padding:20px 18px;gap:18px;}
+    .timer-display .digit-box{width:38px;height:50px;font-size:22px;}
+    .timer-adjust{gap:8px;}
+    .adjust-btn{width:30px;height:30px;font-size:15px;}
+    .timer-controls{width:100%;}
+    .timer-mode-toggle{width:100%;}
+    .timer-mode-toggle button{flex:1;padding:9px 6px;font-size:10.5px;}
+    .btn{flex:1;padding:10px 8px;font-size:12.5px;text-align:center;}
+  }
+</style>
 </head>
-
 <body>
 
-  <header id="header">
-    <div class="d-flex flex-column">
-      <div class="profile">
-        <h1 class="text-light">Burak Dinleyici</h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/mustafa-burak-dinleyici-329416374/" target="_blank"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/mbrksec" target="_blank"><i class="bx bxl-github"></i></a>
-          <a href="https://medium.com/@mustafabrkdinleyici" target="_blank"><i class="bx bxl-medium"></i></a>
-        </div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="seal"><span class="seal-badge">TC</span> ÖSYM &nbsp;·&nbsp; 2026-KPSS Ön Lisans</div>
+    <div class="form-code" id="clock">--:--:--</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1>Sınava kalan her gün,<br>senin lehine <span>işliyor</span>.</h1>
+    <p class="hero-sub">4 Ekim'e giden günlük çalışma programın, konu takip çizelgen, geri sayımın ve çalışma sayacın — hepsi tek formda.</p>
+
+    <div class="countdown" id="countdown">
+      <div class="count-group">
+        <div class="count-boxes" id="cd-days"></div>
+        <span class="count-label">Gün</span>
       </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#skills" class="nav-link scrollto"><i class="bx bx-code-alt"></i> <span>Skills</span></a></li>
-        </ul>
-      </nav>
+      <div class="count-group">
+        <div class="count-boxes" id="cd-hours"></div>
+        <span class="count-label">Saat</span>
+      </div>
+      <div class="count-group">
+        <div class="count-boxes" id="cd-mins"></div>
+        <span class="count-label">Dakika</span>
+      </div>
+      <div class="count-group">
+        <div class="count-boxes" id="cd-secs"></div>
+        <span class="count-label">Saniye</span>
+      </div>
     </div>
-  </header>
+    <p class="countdown-note">Hedef: <b>4 Ekim 2026 Pazar, 10:15</b> — kesin oturum saatini sınav giriş belgende doğrula.</p>
 
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Burak Dinleyici</h1>
-      <p>I am <span class="typed" data-typed-items="a Computer Programming Student, a Bug Bounty Hunter, a Cybersecurity Learner, an Aspiring Developer"></span></p>
+  </section>
+
+  <section id="program">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Günlük Çalışma Programı</h2></div>
+    <p class="sec-desc">Yüklediğin programa göre her günün görevi — tamamladıkça balonunu doldur.</p>
+
+    <div class="today-card" id="today-card"></div>
+
+    <div class="schedule-wrap" id="schedule-wrap"></div>
+  </section>
+
+  <section id="konular">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Konu Takip Çizelgesi</h2></div>
+    <p class="sec-desc">Çalıştığın konunun balonunu doldur — ilerlemen otomatik kaydedilir.</p>
+
+    <div class="progress-overview">
+      <svg class="ring" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#E4DECB" stroke-width="7"/>
+        <circle id="ring-fill" cx="32" cy="32" r="27" fill="none" stroke="#39352F" stroke-width="7"
+                stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"
+                transform="rotate(-90 32 32)"/>
+      </svg>
+      <div class="txt"><b id="progress-pct">0%</b>Toplam konu tamamlanma oranı</div>
+    </div>
+
+    <div class="subjects" id="subjects"></div>
+  </section>
+
+  <section id="sayac">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Çalışma Sayacı</h2></div>
+    <p class="sec-desc">Süreyi kendine göre ayarla — dakika alanının yanındaki +/− ile değiştir.</p>
+    <div class="timer-card">
+      <div class="timer-adjust">
+        <button class="adjust-btn" id="min-minus" aria-label="Dakikayı azalt">−</button>
+        <div class="timer-display" id="timer-display"></div>
+        <button class="adjust-btn" id="min-plus" aria-label="Dakikayı artır">+</button>
+      </div>
+      <div class="timer-controls">
+        <div class="timer-mode-toggle">
+          <button id="mode-study" class="active">ÇALIŞMA 25</button>
+          <button id="mode-break">MOLA 5</button>
+        </div>
+        <button class="btn" id="timer-start">Başlat</button>
+        <button class="btn secondary" id="timer-pause">Duraklat</button>
+        <button class="btn red" id="timer-reset">Sıfırla</button>
+      </div>
     </div>
   </section>
 
-  <main id="main">
-    <section id="about" class="about">
-      <div class="container">
-        <div class="section-title">
-          <h2>About Me</h2>
-          <p>
-            I am a <strong>Computer Programming student at Çukurova University</strong>. 
-            Currently, I am focusing all my energy on professional growth in <strong>cybersecurity</strong> and <strong>bug hunting</strong>. 
-            I am dedicated to discovering system vulnerabilities and learning the intricacies of web security.
-          </p>
-        </div>
 
-        <div class="row">
-          <div class="col-lg-12 content" data-aos="fade-up">
-            <h3>Cyber Security Enthusiast & Developer</h3>
-            <p class="fst-italic">
-              Constantly learning and researching to stay ahead in the world of information security.
-            </p>
-            <div class="row mt-4">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Education:</strong> <span>Çukurova University (Computer Programming)</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Status:</strong> <span>Full-time Student & Independent Learner</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Specialization:</strong> <span>Web Security & Bug Hunting</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Hatay, Türkiye</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>mburak@wearehackerone.com</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="mt-3">
-              I spend my time participating in CTFs, researching the <strong>OWASP Top 10</strong>, and practicing penetration testing techniques. 
-              Even though I am currently a full-time student, I am actively building my portfolio by developing secure applications and hunting for bugs on various platforms.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+</div>
 
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-        <div class="section-title">
-          <h2>Skills & Interests</h2>
-        </div>
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12">
-            <span class="skill-badge">Web Security</span>
-            <span class="skill-badge">Bug Hunting</span>
-            <span class="skill-badge">OWASP Top 10</span>
-            <span class="skill-badge">Pentesting</span>
-            <span class="skill-badge">Python</span>
-            <span class="skill-badge">HTML/CSS</span>
-            <span class="skill-badge">JavaScript</span>
-            <span class="skill-badge">SQL</span>
-            <span class="skill-badge">Linux</span>
-            <span class="skill-badge">CTF Participant</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<!-- reusable pencil-scribble fill, referenced by every bubble -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="scribble" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4"/>
+    </filter>
+  </defs>
+</svg>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+<script>
+(function(){
+  "use strict";
 
-  <script>
-    (function() {
-      "use strict";
-      AOS.init({ duration: 1000, easing: 'ease-in-out', once: true });
+  /* ---------- clock (top bar) ---------- */
+  function tickClock(){
+    var d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString('tr-TR',{hour12:false});
+  }
+  tickClock(); setInterval(tickClock, 1000);
 
-      const typed = document.querySelector('.typed');
-      if (typed) {
-        let items = typed.getAttribute('data-typed-items').split(',');
-        new Typed('.typed', {
-          strings: items,
-          loop: true,
-          typeSpeed: 70,
-          backSpeed: 40,
-          backDelay: 2000
+  /* ---------- countdown ---------- */
+  var TARGET = new Date('2026-10-04T10:15:00+03:00').getTime();
+
+  function renderDigits(container, numStr){
+    container.innerHTML = '';
+    for (var i=0;i<numStr.length;i++){
+      var box = document.createElement('div');
+      box.className = 'digit-box';
+      box.textContent = numStr[i];
+      container.appendChild(box);
+    }
+  }
+  function pad(n,len){ n = Math.max(0,n).toString(); while(n.length<len){n='0'+n;} return n; }
+
+  function updateCountdown(){
+    var now = Date.now();
+    var diff = TARGET - now;
+    if (diff < 0) diff = 0;
+    var days = Math.floor(diff/86400000);
+    var hours = Math.floor((diff%86400000)/3600000);
+    var mins = Math.floor((diff%3600000)/60000);
+    var secs = Math.floor((diff%60000)/1000);
+    renderDigits(document.getElementById('cd-days'), pad(days,3));
+    renderDigits(document.getElementById('cd-hours'), pad(hours,2));
+    renderDigits(document.getElementById('cd-mins'), pad(mins,2));
+    renderDigits(document.getElementById('cd-secs'), pad(secs,2));
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+
+  /* ---------- topic data ---------- */
+  var SUBJECTS = [
+    {
+      id:'gy', title:'Genel Yetenek', groups:[
+        {label:'Türkçe', topics:[
+          'Ses Bilgisi','Yazım Kuralları','Noktalama İşaretleri','Sözcükte Anlam',
+          'Cümlede Anlam','Paragraf','Anlatım Bozuklukları','Sözcük Türleri','Cümlenin Öğeleri','Fiilimsiler'
+        ]},
+        {label:'Matematik', topics:[
+          'Temel Kavramlar','Bölme–Bölünebilme','EBOB–EKOK','Rasyonel Sayılar','Basit Eşitsizlikler',
+          'Üslü–Köklü Sayılar','Çarpanlara Ayırma','Oran–Orantı','Problemler','Kümeler',
+          'Permütasyon–Kombinasyon–Olasılık','Temel Geometri'
+        ]}
+      ]
+    },
+    {
+      id:'gk', title:'Genel Kültür', groups:[
+        {label:'Tarih', topics:[
+          'İslamiyet Öncesi Türk Tarihi','İlk Türk-İslam Devletleri','Osmanlı Kuruluş–Yükselme',
+          'Osmanlı Duraklama–Gerileme–Dağılma','I. Dünya Savaşı','Millî Mücadele Hazırlık Dönemi',
+          'Kurtuluş Savaşı Cepheleri','Atatürk İlke ve İnkılapları','Atatürk Dönemi Dış Politika'
+        ]},
+        {label:'Coğrafya', topics:[
+          "Türkiye'nin Yer Şekilleri",'İklim ve Bitki Örtüsü','Nüfus ve Yerleşme',
+          'Tarım, Hayvancılık, Madencilik','Sanayi ve Ticaret','Ulaşım ve Turizm','Bölgeler ve Doğal Afetler'
+        ]},
+        {label:'Vatandaşlık ve Güncel Bilgiler', topics:[
+          'Anayasa Hukuku Temel Kavramlar','Yasama–Yürütme–Yargı','Anayasa Mahkemesi',
+          'İdare Hukuku ve Teşkilatı','Temel Hak ve Ödevler','Uluslararası Kuruluşlar','Güncel Olaylar'
+        ]}
+      ]
+    }
+  ];
+
+  var STORAGE_KEY = 'kpss2026-topics';
+  var checkedSet = {};
+
+  function bubbleSVG(){
+    return '<svg viewBox="0 0 24 18"><ellipse cx="12" cy="9" rx="9" ry="6" fill="#39352F" filter="url(#scribble)"/></svg>';
+  }
+
+  function topicId(subjId, groupLabel, topic){
+    return subjId+'::'+groupLabel+'::'+topic;
+  }
+
+  function buildSubjects(){
+    var host = document.getElementById('subjects');
+    host.innerHTML = '';
+    SUBJECTS.forEach(function(subj){
+      var card = document.createElement('div');
+      card.className = 'subject-card';
+
+      var h3 = document.createElement('h3'); h3.textContent = subj.title; card.appendChild(h3);
+      var track = document.createElement('div'); track.className = 'subj-bar-track';
+      var fill = document.createElement('div'); fill.className = 'subj-bar-fill'; fill.style.width='0%';
+      track.appendChild(fill); card.appendChild(track);
+      card.dataset.fillRef = subj.id;
+
+      subj.groups.forEach(function(group){
+        var gWrap = document.createElement('div'); gWrap.className='topic-group';
+        var gLabel = document.createElement('p'); gLabel.className='topic-group-label'; gLabel.textContent = group.label;
+        gWrap.appendChild(gLabel);
+
+        group.topics.forEach(function(topic){
+          var id = topicId(subj.id, group.label, topic);
+          var row = document.createElement('div');
+          row.className = 'topic-row';
+          row.dataset.id = id;
+          row.innerHTML = '<span class="bubble">'+bubbleSVG()+'</span><span class="topic-text">'+topic+'</span>';
+          row.addEventListener('click', function(){ toggleTopic(id, subj.id); });
+          gWrap.appendChild(row);
         });
-      }
-    })();
-  </script>
+        card.appendChild(gWrap);
+      });
+      host.appendChild(card);
+    });
+  }
 
+  function allTopicIds(){
+    var ids = [];
+    SUBJECTS.forEach(function(subj){
+      subj.groups.forEach(function(group){
+        group.topics.forEach(function(topic){ ids.push({id:topicId(subj.id,group.label,topic), subj:subj.id}); });
+      });
+    });
+    return ids;
+  }
+
+  function refreshUI(){
+    var ids = allTopicIds();
+    var total = ids.length;
+    var done = 0;
+    ids.forEach(function(o){ if(checkedSet[o.id]) done++; });
+
+    document.querySelectorAll('.topic-row').forEach(function(row){
+      var isDone = !!checkedSet[row.dataset.id];
+      row.classList.toggle('done', isDone);
+    });
+
+    SUBJECTS.forEach(function(subj){
+      var subjIds = ids.filter(function(o){return o.subj===subj.id;});
+      var subjDone = subjIds.filter(function(o){return checkedSet[o.id];}).length;
+      var pct = subjIds.length ? Math.round(100*subjDone/subjIds.length) : 0;
+      var card = document.querySelector('.subject-card[data-fill-ref="'+subj.id+'"]');
+      if(card){ card.querySelector('.subj-bar-fill').style.width = pct+'%'; }
+    });
+
+    var overallPct = total ? Math.round(100*done/total) : 0;
+    document.getElementById('progress-pct').textContent = overallPct+'%';
+    var circumference = 169.6;
+    var offset = circumference - (overallPct/100)*circumference;
+    document.getElementById('ring-fill').style.strokeDashoffset = offset;
+  }
+
+  function toggleTopic(id, subjId){
+    checkedSet[id] = !checkedSet[id];
+    refreshUI();
+    saveProgress();
+  }
+
+  async function saveProgress(){
+    try{
+      await window.storage.set(STORAGE_KEY, JSON.stringify(checkedSet), false);
+    }catch(e){ /* storage unavailable — progress stays in-memory for this session */ }
+  }
+
+  async function loadProgress(){
+    try{
+      var res = await window.storage.get(STORAGE_KEY, false);
+      if(res && res.value){ checkedSet = JSON.parse(res.value); }
+    }catch(e){ checkedSet = {}; }
+    refreshUI();
+  }
+
+  buildSubjects();
+  loadProgress();
+
+  /* ---------- daily study schedule ---------- */
+  var MONTHS_TR = {'Ocak':0,'Şubat':1,'Mart':2,'Nisan':3,'Mayıs':4,'Haziran':5,'Temmuz':6,'Ağustos':7,'Eylül':8,'Ekim':9,'Kasım':10,'Aralık':11};
+
+  function trDate(dayNum, monthName, year){
+    return new Date(year, MONTHS_TR[monthName], dayNum);
+  }
+
+  var RAW_SCHEDULE = [
+    [7,'Ağustos',2026,'Cuma','Vatandaşlık: Hukuk Başlangıcı (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [8,'Ağustos',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [9,'Ağustos',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [10,'Ağustos',2026,'Pazartesi','Türkçe: Sözcükte Anlam (Aker Kartal Ders Notları + Soru Bankası)'],
+    [11,'Ağustos',2026,'Salı','Matematik: Temel Kavramlar (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [12,'Ağustos',2026,'Çarşamba','Tarih: İslamiyet Öncesi (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [13,'Ağustos',2026,'Perşembe',"Coğrafya: Türkiye'nin Konumu (Mehmet Eğit 5 Günde Kamp)"],
+    [14,'Ağustos',2026,'Cuma','Vatandaşlık: Anayasa Hukuku (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [15,'Ağustos',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [16,'Ağustos',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [17,'Ağustos',2026,'Pazartesi','Türkçe: Cümlede Anlam (Aker Kartal Ders Notları + Soru Bankası)'],
+    [18,'Ağustos',2026,'Salı','Matematik: Rasyonel/Üslü/Köklü (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [19,'Ağustos',2026,'Çarşamba','Tarih: İlk Müslüman Türk Devletleri (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [20,'Ağustos',2026,'Perşembe','Coğrafya: İklim (Mehmet Eğit 5 Günde Kamp)'],
+    [21,'Ağustos',2026,'Cuma','Vatandaşlık: Yasama (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [22,'Ağustos',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [23,'Ağustos',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [24,'Ağustos',2026,'Pazartesi','Türkçe: Paragraf (Aker Kartal Ders Notları + Soru Bankası)'],
+    [25,'Ağustos',2026,'Salı','Matematik: Problemler (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [26,'Ağustos',2026,'Çarşamba','Tarih: Osmanlı Kültür (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [27,'Ağustos',2026,'Perşembe','Coğrafya: Yerşekilleri (Mehmet Eğit 5 Günde Kamp)'],
+    [28,'Ağustos',2026,'Cuma','Vatandaşlık: Yürütme (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [29,'Ağustos',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [30,'Ağustos',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [31,'Ağustos',2026,'Pazartesi','Türkçe: Ses/Yazım (Aker Kartal Ders Notları + Soru Bankası)'],
+    [1,'Eylül',2026,'Salı','Matematik: Yaş/Yüzde/Hız (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [2,'Eylül',2026,'Çarşamba','Tarih: Osmanlı İnkılap (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [3,'Eylül',2026,'Perşembe','Coğrafya: Beşeri (Mehmet Eğit 5 Günde Kamp)'],
+    [4,'Eylül',2026,'Cuma','Vatandaşlık: Yargı (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [5,'Eylül',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [6,'Eylül',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [7,'Eylül',2026,'Pazartesi','Türkçe: Cümle Ögeleri (Aker Kartal Ders Notları + Soru Bankası)'],
+    [8,'Eylül',2026,'Salı','Matematik: Grafik/Geometri (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [9,'Eylül',2026,'Çarşamba','Tarih: Kurtuluş Savaşı (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [10,'Eylül',2026,'Perşembe','Coğrafya: Ekonomik (Mehmet Eğit 5 Günde Kamp)'],
+    [11,'Eylül',2026,'Cuma','Vatandaşlık: Hukuk Başlangıcı (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [12,'Eylül',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [13,'Eylül',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [14,'Eylül',2026,'Pazartesi','Türkçe: Sözcükte Anlam (Aker Kartal Ders Notları + Soru Bankası)'],
+    [15,'Eylül',2026,'Salı','Matematik: Temel Kavramlar (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [16,'Eylül',2026,'Çarşamba','Tarih: İslamiyet Öncesi (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [17,'Eylül',2026,'Perşembe',"Coğrafya: Türkiye'nin Konumu (Mehmet Eğit 5 Günde Kamp)"],
+    [18,'Eylül',2026,'Cuma','Vatandaşlık: Anayasa Hukuku (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [19,'Eylül',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [20,'Eylül',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [21,'Eylül',2026,'Pazartesi','Türkçe: Cümlede Anlam (Aker Kartal Ders Notları + Soru Bankası)'],
+    [22,'Eylül',2026,'Salı','Matematik: Rasyonel/Üslü/Köklü (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [23,'Eylül',2026,'Çarşamba','Tarih: İlk Müslüman Türk Devletleri (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [24,'Eylül',2026,'Perşembe','Coğrafya: İklim (Mehmet Eğit 5 Günde Kamp)'],
+    [25,'Eylül',2026,'Cuma','Vatandaşlık: Yasama (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [26,'Eylül',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)'],
+    [27,'Eylül',2026,'Pazar','Tam Kapsamlı Deneme Sınavı + Hata Analizi (Vatandaşlık ve Güncel Soruları Dahil)'],
+    [28,'Eylül',2026,'Pazartesi','Türkçe: Paragraf (Aker Kartal Ders Notları + Soru Bankası)'],
+    [29,'Eylül',2026,'Salı','Matematik: Problemler (Selim Yüksel Video Kitabı + GPT Soru Bankası) + 15 dk Güncel Bilgiler'],
+    [30,'Eylül',2026,'Çarşamba','Tarih: Osmanlı Kültür (M. Celal Özyıldız Ders Notları + Soru Bankası)'],
+    [1,'Ekim',2026,'Perşembe','Coğrafya: Yerşekilleri (Mehmet Eğit 5 Günde Kamp)'],
+    [2,'Ekim',2026,'Cuma','Vatandaşlık: Yürütme (Konu Çalışması) + 15 dk Güncel Bilgiler'],
+    [3,'Ekim',2026,'Cumartesi','Genel Tekrar (Ders Notları) + Güncel Bilgiler (Notlardan 2 Bölüm)']
+  ];
+
+  var SCHEDULE = RAW_SCHEDULE.map(function(row){
+    var d = trDate(row[0], row[1], row[2]);
+    var key = row[2]+'-'+pad(MONTHS_TR[row[1]]+1,2)+'-'+pad(row[0],2);
+    return {date:d, key:key, dayName:row[3], label:row[0]+' '+row[1], task:row[4]};
+  });
+
+  var SCHEDULE_KEY = 'kpss2026-schedule-done';
+  var scheduleDone = {};
+
+  function isSameDay(a,b){
+    return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  }
+
+  function weekLabel(startEntry, endEntry){
+    return startEntry.label + ' – ' + endEntry.label;
+  }
+
+  function buildTodayCard(){
+    var now = new Date();
+    var host = document.getElementById('today-card');
+    var todayEntry = SCHEDULE.filter(function(e){ return isSameDay(e.date, now); })[0];
+
+    if (!todayEntry){
+      var upcoming = SCHEDULE.filter(function(e){ return e.date.getTime() >= new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(); })[0];
+      if (upcoming){
+        host.innerHTML =
+          '<div><div class="k">Program bugünü kapsamıyor — sıradaki gün</div>'+
+          '<div class="task">'+upcoming.task+'</div>'+
+          '<div class="date">'+upcoming.dayName+', '+upcoming.label+' 2026</div></div>';
+      } else {
+        host.innerHTML = '<div class="today-empty">Yüklenen program bu tarih aralığını kapsamıyor. Başarılar! 🎯</div>';
+      }
+      return;
+    }
+
+    host.dataset.key = todayEntry.key;
+    var doneNow = !!scheduleDone[todayEntry.key];
+    host.innerHTML =
+      '<div><div class="k">Bugün · '+todayEntry.dayName+', '+todayEntry.label+' 2026</div>'+
+      '<div class="task">'+todayEntry.task+'</div></div>'+
+      '<span class="bubble" style="cursor:pointer;">'+bubbleSVG()+'</span>';
+    var b = host.querySelector('.bubble');
+    b.querySelector('svg').style.opacity = doneNow ? '1' : '0';
+    b.addEventListener('click', function(){
+      scheduleDone[todayEntry.key] = !scheduleDone[todayEntry.key];
+      saveSchedule();
+      buildTodayCard();
+      refreshScheduleRows();
+    });
+  }
+
+  function buildSchedule(){
+    var host = document.getElementById('schedule-wrap');
+    host.innerHTML = '';
+    var now = new Date();
+
+    for (var i=0;i<SCHEDULE.length;i+=7){
+      var chunk = SCHEDULE.slice(i, i+7);
+      var block = document.createElement('div');
+      block.className = 'week-block';
+
+      var containsToday = chunk.some(function(e){ return isSameDay(e.date, now); });
+      if (!containsToday) block.classList.add('collapsed');
+
+      var head = document.createElement('div');
+      head.className = 'week-head';
+      head.innerHTML = '<span>'+weekLabel(chunk[0], chunk[chunk.length-1])+'</span><span class="chev">▾</span>';
+      head.addEventListener('click', function(blk){ return function(){ blk.classList.toggle('collapsed'); }; }(block));
+      block.appendChild(head);
+
+      var body = document.createElement('div');
+      body.className = 'week-body';
+
+      chunk.forEach(function(entry){
+        var row = document.createElement('div');
+        row.className = 'day-row';
+        row.dataset.key = entry.key;
+        if (isSameDay(entry.date, now)) row.classList.add('today');
+        row.innerHTML =
+          '<span class="bubble">'+bubbleSVG()+'</span>'+
+          '<span class="day-meta"><b>'+entry.dayName+'</b>'+entry.label+'</span>'+
+          '<span class="day-task">'+entry.task+'</span>';
+        row.addEventListener('click', function(){
+          scheduleDone[entry.key] = !scheduleDone[entry.key];
+          saveSchedule();
+          refreshScheduleRows();
+          buildTodayCard();
+        });
+        body.appendChild(row);
+      });
+
+      block.appendChild(body);
+      host.appendChild(block);
+    }
+    refreshScheduleRows();
+  }
+
+  function refreshScheduleRows(){
+    document.querySelectorAll('.day-row').forEach(function(row){
+      var isDone = !!scheduleDone[row.dataset.key];
+      row.classList.toggle('done', isDone);
+      row.querySelector('.bubble svg').style.opacity = isDone ? '1':'0';
+    });
+  }
+
+  async function saveSchedule(){
+    try{ await window.storage.set(SCHEDULE_KEY, JSON.stringify(scheduleDone), false); }
+    catch(e){ /* progress stays in-memory for this session */ }
+  }
+
+  async function loadSchedule(){
+    try{
+      var res = await window.storage.get(SCHEDULE_KEY, false);
+      if(res && res.value){ scheduleDone = JSON.parse(res.value); }
+    }catch(e){ scheduleDone = {}; }
+    buildTodayCard();
+    buildSchedule();
+  }
+
+  loadSchedule();
+
+  /* ---------- pomodoro timer ---------- */
+  var studyMinutes = 25;
+  var breakMinutes = 5;
+  var remaining = studyMinutes*60;
+  var mode = 'study';
+  var running = false;
+  var intervalRef = null;
+
+  function currentMinutes(){ return mode==='study' ? studyMinutes : breakMinutes; }
+  function setCurrentMinutes(val){ if(mode==='study'){ studyMinutes = val; } else { breakMinutes = val; } }
+
+  function renderTimer(){
+    var m = Math.floor(remaining/60);
+    var s = remaining%60;
+    var str = pad(m,2)+pad(s,2);
+    var host = document.getElementById('timer-display');
+    host.innerHTML = '';
+    for (var i=0;i<str.length;i++){
+      if(i===2){
+        var colon = document.createElement('div');
+        colon.style.cssText='display:flex;align-items:center;font-family:IBM Plex Mono,monospace;font-weight:700;font-size:26px;color:#6B655A;';
+        colon.textContent=':';
+        host.appendChild(colon);
+      }
+      var box = document.createElement('div');
+      box.className='digit-box';
+      box.textContent = str[i];
+      host.appendChild(box);
+    }
+  }
+  renderTimer();
+
+  function updateModeLabels(){
+    document.getElementById('mode-study').textContent = 'ÇALIŞMA ' + studyMinutes;
+    document.getElementById('mode-break').textContent = 'MOLA ' + breakMinutes;
+  }
+  updateModeLabels();
+
+  function setMode(newMode){
+    mode = newMode;
+    remaining = currentMinutes()*60;
+    document.getElementById('mode-study').classList.toggle('active', mode==='study');
+    document.getElementById('mode-break').classList.toggle('active', mode==='break');
+    renderTimer();
+  }
+
+  document.getElementById('mode-study').addEventListener('click', function(){ pauseTimer(); setMode('study'); });
+  document.getElementById('mode-break').addEventListener('click', function(){ pauseTimer(); setMode('break'); });
+
+  function startTimer(){
+    if(running) return;
+    running = true;
+    setAdjustEnabled(false);
+    intervalRef = setInterval(function(){
+      remaining--;
+      if(remaining<=0){
+        clearInterval(intervalRef);
+        running = false;
+        setAdjustEnabled(true);
+        setMode(mode==='study' ? 'break' : 'study');
+        return;
+      }
+      renderTimer();
+    },1000);
+  }
+  function pauseTimer(){
+    running = false;
+    setAdjustEnabled(true);
+    if(intervalRef) clearInterval(intervalRef);
+  }
+  function resetTimer(){
+    pauseTimer();
+    remaining = currentMinutes()*60;
+    renderTimer();
+  }
+
+  function setAdjustEnabled(enabled){
+    document.getElementById('min-minus').disabled = !enabled;
+    document.getElementById('min-plus').disabled = !enabled;
+  }
+
+  function adjustMinutes(delta){
+    if(running) return;
+    var val = Math.max(1, Math.min(90, currentMinutes()+delta));
+    setCurrentMinutes(val);
+    remaining = val*60;
+    renderTimer();
+    updateModeLabels();
+  }
+
+  document.getElementById('min-minus').addEventListener('click', function(){ adjustMinutes(-1); });
+  document.getElementById('min-plus').addEventListener('click', function(){ adjustMinutes(1); });
+
+  document.getElementById('timer-start').addEventListener('click', startTimer);
+  document.getElementById('timer-pause').addEventListener('click', pauseTimer);
+  document.getElementById('timer-reset').addEventListener('click', resetTimer);
+
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){ /* offline cache unavailable */ });
+    });
+  }
+
+})();
+</script>
 </body>
 </html>
-
